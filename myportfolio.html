@@ -1,0 +1,688 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yashvi | My Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #FFFAF3;
+    color: #514366;
+}
+
+header {
+    background-color: #E8DDF5;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 15px rgba(81, 67, 102, 0.08);
+}
+
+.logo {
+    color: #514366;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #514366;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #A47BC5;
+}
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 25px;
+    color: #514366;
+    cursor: pointer;
+}
+
+
+.hero {
+    min-height: 85vh;
+    padding: 80px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+    background: linear-gradient(
+        120deg,
+        #FFFAF3,
+        #F3EBDD,
+        #E8DDF5
+    );
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.intro {
+    letter-spacing: 3px;
+    font-size: 12px;
+    color: #A47BC5;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 1.3;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #A47BC5;
+}
+
+.hero h2 {
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.hero h2 span {
+    color: #A47BC5;
+}
+
+.hero-description {
+    line-height: 1.9;
+    color: #776B82;
+    margin-bottom: 30px;
+    font-size: 15px;
+}
+
+.button {
+    display: inline-block;
+    padding: 13px 28px;
+    background-color: #A47BC5;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+.button:hover {
+    background-color: #76558F;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(81, 67, 102, 0.2);
+}
+
+.hero-image img {
+    width: 320px;
+    height: 350px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 45% 45% 25% 25%;
+    border: 8px solid white;
+    box-shadow: 0 10px 30px rgba(81, 67, 102, 0.15);
+    transition: 0.4s;
+    display: block;
+}
+
+.hero-image img:hover {
+    transform: scale(1.04);
+}
+
+section:not(.hero) {
+    padding: 80px 10%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 45px;
+    color: #514366;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    background-color: #B99AD5;
+    margin: 12px auto;
+    border-radius: 5px;
+}
+
+#about {
+    background-color: #F3EBDD;
+}
+
+.about-card {
+    background-color: #FFFAF3;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(81, 67, 102, 0.07);
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.about-card p {
+    margin-bottom: 18px;
+}
+
+.about-card h3 {
+    color: #9B77B7;
+    font-size: 16px;
+    margin-top: 20px;
+}
+
+#skills {
+    background-color: #FFFAF3;
+}
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.skill-card {
+    background-color: #E8DDF5;
+    padding: 30px 15px;
+    text-align: center;
+    border-radius: 18px;
+    transition: 0.3s;
+    border: 1px solid #DFD0ED;
+}
+
+.skill-card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.skill-card p {
+    color: #8C70A5;
+    font-size: 14px;
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+    background-color: #DCC9EE;
+    box-shadow: 0 10px 20px rgba(81, 67, 102, 0.12);
+}
+#projects {
+    background-color: #F3EBDD;
+}
+
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    background-color: #FFFAF3;
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid #E6D9C9;
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(81, 67, 102, 0.12);
+}
+
+.project-number {
+    color: #A47BC5;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.project-card h3 {
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.project-card p {
+    color: #776B82;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.tag {
+    display: inline-block;
+    background-color: #E8DDF5;
+    color: #76558F;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    margin: 3px;
+}
+
+/* Contact Section */
+#contact {
+    background-color: #FFFAF3;
+    text-align: center;
+}
+
+.contact-text {
+    margin-bottom: 30px;
+    color: #776B82;
+}
+
+form {
+    max-width: 550px;
+    margin: auto;
+    background-color: #F3EBDD;
+    padding: 35px;
+    border-radius: 20px;
+    text-align: left;
+}
+
+form label {
+    display: block;
+    margin: 15px 0 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #DCC9EE;
+    border-radius: 10px;
+    outline: none;
+    background-color: #FFFAF3;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+form input:focus,
+form textarea:focus {
+    border-color: #A47BC5;
+    box-shadow: 0 0 5px rgba(164, 123, 197, 0.2);
+}
+
+form textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+form button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 14px;
+    background-color: #A47BC5;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+form button:hover {
+    background-color: #76558F;
+}
+
+#successMessage {
+    color: #76558F;
+    text-align: center;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+/* Footer */
+footer {
+    background-color: #514366;
+    color: white;
+    padding: 25px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+}
+
+footer a {
+    color: #E8DDF5;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: white;
+}
+
+@media (max-width: 850px) {
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .skills-container,
+    .projects-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-image img {
+        width: 260px;
+        height: 280px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 18px 6%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        right: 0;
+        width: 100%;
+        padding: 25px;
+        background-color: #E8DDF5;
+        text-align: center;
+        gap: 20px;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .hero {
+        padding: 60px 7%;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero h2 {
+        font-size: 19px;
+    }
+
+    section:not(.hero) {
+        padding: 60px 7%;
+    }
+
+    .section-title {
+        font-size: 27px;
+    }
+
+    .skills-container,
+    .projects-container {
+        grid-template-columns: 1fr;
+    }
+
+    .about-card {
+        padding: 25px;
+    }
+
+    form {
+        padding: 25px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+}
+</style>
+
+<body>
+
+    <!-- Header -->
+    <header id="home">
+        <h2 class="logo">YASHVI GAHLAN</h2>
+
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+        <nav id="navbar">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+
+        <div class="hero-content">
+            <p class="intro">WELCOME TO MY PORTFOLIO</p>
+
+            <h1>Hello! Myself <span>Yashvi</span></h1>
+
+            <h2>
+                A B.Tech <span>AI & ML Student</span>
+            </h2>
+
+            <p class="hero-description">
+                Exploring technology, artificial intelligence,
+                cybersecurity and the world of web development.
+                Passionate about creating, learning and innovating.
+            </p>
+
+            <a href="#about" class="button">Know More →</a>
+        </div>
+
+        <div class="hero-image">
+        <img src="yashvi.jpg" alt="Yashvi's Profile Picture">
+        </div>
+
+    </section>
+
+    <section id="about">
+
+        <h2 class="section-title">About Me</h2>
+
+        <div class="about-card">
+            <p>
+                I'm a passionate and enthusiastic Computer Science
+                student currently pursuing <b>B.Tech in Computer
+                Science Engineering with a specialization in
+                Artificial Intelligence and Machine Learning
+                (AI & ML)</b> at <b>K.R. Mangalam University, Sohna.</b>
+            </p>
+
+            <p>
+                I have a strong interest in <b>Full Stack Development</b>
+                and enjoy exploring how creative ideas can be transformed
+                into functional, user-friendly digital experiences.
+                I love building things, experimenting with new technologies,
+                solving problems, and continuously improving my technical skills.
+            </p>
+
+            <p>
+                I'm always curious to learn something new, take on exciting
+                challenges, and explore different areas of technology.
+                I believe that every project is an opportunity to grow,
+                innovate, and become a better developer.
+            </p>
+
+            <p>
+                My goal is to become a skilled developer who combines
+                creativity, technology, and innovation to build
+                meaningful solutions.
+            </p>
+
+            <h3>Always learning, always growing, and always building
+                something new! 🚀</h3>
+        </div>
+
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+
+        <h2 class="section-title">My Skills</h2>
+
+        <div class="skills-container">
+
+            <div class="skill-card">
+                <h3>Python</h3>
+                <p>Beginner</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>C++</h3>
+                <p>Beginner</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>HTML</h3>
+                <p>Beginner</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>CSS</h3>
+                <p>Beginner</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Artificial Intelligence</h3>
+                <p>Learning</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Problem Solving</h3>
+                <p>Developing</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+
+        <h2 class="section-title">My Projects</h2>
+
+        <div class="projects-container">
+
+            <div class="project-card">
+                <div class="project-number">01</div>
+                <h3>Portfolio Website</h3>
+                <p>
+                    A personal website created using HTML and CSS
+                    to showcase my skills, achievements and projects.
+                </p>
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+            </div>
+
+            <div class="project-card">
+                <div class="project-number">02</div>
+                <h3>Expense Tracker</h3>
+                <p>
+                    A basic Python project designed to record
+                    and manage daily expenses, helping users
+                    keep track of their spending.
+                </p>
+                <span class="tag">Python</span>
+            </div>
+
+            <div class="project-card">
+                <div class="project-number">03</div>
+                <h3>VaxGuard 💊</h3>
+                <p>
+                    An innovative IoT-based smart medicine box
+                    built using Arduino IDE and GPS technology.
+                    Designed to provide medicine reminders,
+                    support medication management and improve
+                    healthcare safety.
+                </p>
+                <span class="tag">Arduino IDE</span>
+                <span class="tag">GPS</span>
+                <span class="tag">IoT</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+
+        <h2 class="section-title">Let's Connect!</h2>
+
+        <p class="contact-text">
+            Have an idea, opportunity or just want to say hello?
+            I'd love to hear from you!
+        </p>
+
+        <form id="contactForm">
+
+            <label>Name</label>
+            <input type="text" id="name"
+                placeholder="Enter your name" required>
+
+            <label>Email</label>
+            <input type="email" id="email"
+                placeholder="Enter your email" required>
+
+            <label>Message</label>
+            <textarea id="message"
+                placeholder="Write your message"
+                required></textarea>
+
+            <button type="submit">Send Message →</button>
+
+            <p id="successMessage"></p>
+
+        </form>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Made with 💜 by Yashvi | © 2026</p>
+
+        <a href="#home">Back to Top ↑</a>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
